@@ -1,7 +1,7 @@
 package github
 
 import (
-	"aegix/internal/providers"
+	"aegix/internal/components/providers"
 
 	"github.com/labstack/echo/v4"
 )

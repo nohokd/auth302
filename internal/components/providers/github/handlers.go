@@ -2,7 +2,7 @@ package github
 
 import (
 	"aegix/internal/domain"
-	"aegix/internal/providers"
+	"aegix/internal/components/providers"
 	"fmt"
 	"net/http"
 

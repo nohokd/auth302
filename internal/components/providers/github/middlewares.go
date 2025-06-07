@@ -2,7 +2,7 @@ package github
 
 import (
 	"aegix/internal/domain"
-	"aegix/internal/providers"
+	"aegix/internal/components/providers"
 	"net/http"
 
 	"github.com/labstack/echo/v4"
@@ -23,7 +23,7 @@ func NewOAuthGithubMiddlewares(c domain.Config) OAuthGithubMiddlewares {
 func (m OAuthGithubMiddlewares) CheckAuthEnabled(next echo.HandlerFunc) echo.HandlerFunc {
 	return func(c echo.Context) error {
 		if !m.Config.Auth.Providers.GitHub.Enabled {
-			return c.JSON(http.StatusForbidden, map[string]string{"error": providers.ErrAuthMethodNotEnabled.Error()})
+			return c.JSON(http.StatusForbidden, map[string]string{"error": domain.ErrAuthMethodNotEnabled.Error()})
 		}
 		return next(c)
 	}
