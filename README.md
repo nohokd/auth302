@@ -30,8 +30,14 @@ In your project, create an 'auth' folder for the service and just create 2 files
 
 ## Dockerfile
 
+First build the base image locally from this repository:
+
+```sh
+docker build -t auth302:v0.12.0 .
+```
+
 ```Dockerfile
-FROM nohokd/auth302:v0.12.0
+FROM auth302:v0.12.0
 COPY ./config.json /app/config.json
 ```
 
